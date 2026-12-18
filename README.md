@@ -66,6 +66,11 @@ This is a security-protocol implementation; see [`docs/security.md`](docs/securi
 
 ## Release notes
 
+### 1.1.4
+
+Updates the .NET 10 SDK minimum and test SDK without changing runtime dependencies or
+target-framework support.
+
 ### 1.1.3
 
 Updates the .NET 10 SDK and test dependencies to current stable versions, and updates
