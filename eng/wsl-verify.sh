@@ -16,9 +16,10 @@ cd "$REPO_ROOT"
 echo "== dotnet $(dotnet --version) on ${PRETTY_NAME} =="
 
 dotnet build Dtls.slnx -c Release "$@"
-# The WSL SDK bundles the net10 runtime only; run tests on net10.0 (net8 is covered on
-# Windows). The build above still compiles every target framework.
-dotnet test tests/Dtls.UnitTests/Dtls.UnitTests.csproj -c Release -f net10.0 --no-build
-dotnet test tests/Dtls.IntegrationTests/Dtls.IntegrationTests.csproj -c Release -f net10.0 --no-build
-dotnet test tests/Dtls.Interop.Tests/Dtls.Interop.Tests.csproj -c Release --no-build
+# Install both the .NET 10 and .NET 11 runtimes in WSL. CI also runs tests on .NET 8.
+for framework in net10.0 net11.0; do
+    dotnet test tests/Dtls.UnitTests/Dtls.UnitTests.csproj -c Release -f "$framework" --no-build
+    dotnet test tests/Dtls.IntegrationTests/Dtls.IntegrationTests.csproj -c Release -f "$framework" --no-build
+    dotnet test tests/Dtls.Interop.Tests/Dtls.Interop.Tests.csproj -c Release -f "$framework" --no-build
+done
 echo "== WSL verification passed =="

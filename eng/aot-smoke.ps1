@@ -9,7 +9,10 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [string]$Rid
+    [string]$Rid,
+
+    [ValidateSet('net10.0', 'net11.0')]
+    [string]$Framework = 'net10.0'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -18,7 +21,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 function Get-PublishedExecutable([string]$sampleName)
 {
     $publishDir = Join-Path $repoRoot `
-        "samples/$sampleName/bin/Release/net10.0/$Rid/publish"
+        "samples/$sampleName/bin/Release/$Framework/$Rid/publish"
     $exe = Join-Path $publishDir $sampleName
     if ($IsWindows)
     {
