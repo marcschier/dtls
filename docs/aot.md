@@ -1,6 +1,6 @@
 # NativeAOT and trimming
 
-Dtls targets NativeAOT compatibility on `net10.0` and sets `IsAotCompatible=true` for that target.
+Dtls sets `IsAotCompatible=true` for `net10.0` and `net11.0`.
 
 ## Compatibility goals
 
@@ -28,13 +28,13 @@ This design keeps the library trim-safe and reduces the amount of linker configu
 
 ## Validation
 
-CI publishes the samples with `PublishAot=true` on each supported operating system and runs a smoke handshake to verify that NativeAOT publishing and runtime protocol startup both work.
+CI publishes the samples with `PublishAot=true` for `net10.0` and `net11.0` on each supported operating system and runs the samples' smoke tests.
 
 The AOT smoke coverage is in addition to normal unit, protocol, and interoperability validation.
 
 ## Application guidance
 
-Applications should prefer the `net10.0` target when NativeAOT is required.
+Applications that need NativeAOT should use `net10.0` or `net11.0`.
 
 Applications using callbacks for certificate validation, PSK selection, or Raw Public Key pinning should keep those callbacks statically reachable and avoid reflection-only discovery.
 

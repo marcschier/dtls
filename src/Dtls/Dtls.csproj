@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;netstandard2.1;net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.0;netstandard2.1;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <!-- Mobile target frameworks are opt-in (they require the android/ios workloads, and iOS
          requires a macOS build host); the CI mobile-build job sets IncludeMobileTargets=true. The
          library runs on iOS/Android through the managed DTLS 1.2 engine, which is the universal
@@ -28,8 +28,7 @@
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
 
-  <!-- NativeAOT compatibility is required on net10 only. -->
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0' or '$(TargetFramework)' == 'net11.0'">
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 

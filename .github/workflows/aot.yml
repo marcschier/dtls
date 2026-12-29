@@ -16,12 +16,13 @@ env:
 
 jobs:
   aot-publish:
-    name: AOT publish & smoke (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    name: AOT publish & smoke (${{ matrix.platform.os }}, ${{ matrix.framework }})
+    runs-on: ${{ matrix.platform.os }}
     strategy:
       fail-fast: false
       matrix:
-        include:
+        framework: [net10.0, net11.0]
+        platform:
           - os: ubuntu-latest
             rid: linux-x64
           - os: windows-latest
@@ -34,18 +35,20 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@v6.1.0
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: |
+            10.0.x
+            11.0.x
       - name: Install native AOT prerequisites (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
       - name: Publish EchoServer (NativeAOT)
         run: >
           dotnet publish samples/Dtls.EchoServer/Dtls.EchoServer.csproj
-          -c Release -r ${{ matrix.rid }} -f net10.0
+          -c Release -r ${{ matrix.platform.rid }} -f ${{ matrix.framework }}
       - name: Publish EchoClient (NativeAOT)
         run: >
           dotnet publish samples/Dtls.EchoClient/Dtls.EchoClient.csproj
-          -c Release -r ${{ matrix.rid }} -f net10.0
+          -c Release -r ${{ matrix.platform.rid }} -f ${{ matrix.framework }}
       - name: Smoke test (AOT client <-> server loopback)
         shell: pwsh
-        run: ./eng/aot-smoke.ps1 -Rid ${{ matrix.rid }}
+        run: ./eng/aot-smoke.ps1 -Rid ${{ matrix.platform.rid }} -Framework ${{ matrix.framework }}
