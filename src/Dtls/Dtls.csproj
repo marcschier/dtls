@@ -7,8 +7,8 @@
          library runs on iOS/Android through the managed DTLS 1.2 engine, which is the universal
          fallback where no native DTLS backend exists. Android and iOS are also separately
          toggleable so Android can be built on a non-macOS host. -->
-    <TargetFrameworks Condition="'$(IncludeMobileTargets)' == 'true' or '$(IncludeAndroidTarget)' == 'true'">$(TargetFrameworks);net10.0-android</TargetFrameworks>
-    <TargetFrameworks Condition="'$(IncludeMobileTargets)' == 'true' or '$(IncludeIosTarget)' == 'true'">$(TargetFrameworks);net10.0-ios</TargetFrameworks>
+    <TargetFrameworks Condition="'$(IncludeMobileTargets)' == 'true' or '$(IncludeAndroidTarget)' == 'true'">$(TargetFrameworks);net10.0-android;net11.0-android</TargetFrameworks>
+    <TargetFrameworks Condition="'$(IncludeMobileTargets)' == 'true' or '$(IncludeIosTarget)' == 'true'">$(TargetFrameworks);net10.0-ios;net11.0-ios</TargetFrameworks>
     <RootNamespace>Dtls</RootNamespace>
     <AssemblyName>Dtls</AssemblyName>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
